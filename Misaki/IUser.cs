@@ -13,7 +13,7 @@ public interface IUser : IIdentityInfo
 
     Uri? AppUri { get; }
 
-    IReadOnlyCollection<IImageFrame> Avatar { get; }
+    IReadOnlyCollection<FileSource> Avatar { get; }
 
     IReadOnlyDictionary<string, Uri> ContactInformation { get; }
 

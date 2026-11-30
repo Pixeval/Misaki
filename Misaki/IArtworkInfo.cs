@@ -16,15 +16,15 @@ public interface IArtworkInfo : IImageSize, IIdentityInfo
 
     DateTimeOffset CreateDate { get; }
 
-    IPreloadableList<IUser> Authors { get; }
+    IReadOnlyList<IUser> Authors { get; }
 
-    IPreloadableList<IUser> Uploaders { get; }
+    IReadOnlyList<IUser> Uploaders { get; }
 
     SafeRating SafeRating { get; }
 
     ILookup<ITagCategory, ITag> Tags { get; }
 
-    IReadOnlyCollection<IImageFrame> Thumbnails { get; }
+    IReadOnlyCollection<FileSource> Thumbnails { get; }
 
     IReadOnlyDictionary<string, object> AdditionalInfo { get; }
 
