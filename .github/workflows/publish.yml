@@ -1,6 +1,12 @@
 name: Publish NuGet package
 
 on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish
+        required: true
+        type: string
   push:
     tags:
       - 'v*'
@@ -13,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -24,7 +32,8 @@ jobs:
       - name: Publish tagged version
         env:
           NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
         run: |
-          dotnet nuget push "Misaki/bin/Release/Misaki.${GITHUB_REF_NAME#v}.nupkg" \
+          dotnet nuget push "Misaki/bin/Release/Misaki.${RELEASE_TAG#v}.nupkg" \
             --source https://api.nuget.org/v3/index.json \
             --api-key "$NUGET_API_KEY"
