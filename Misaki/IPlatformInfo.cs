@@ -17,4 +17,9 @@ public interface IPlatformInfo : IMisakiBase
     const string Gelbooru = "gelbooru";
 
     const string Rule34 = "rule34";
+
+    /// <summary>
+    /// Identifies the E-Hentai platform.
+    /// </summary>
+    const string EHentai = "ehentai";
 }

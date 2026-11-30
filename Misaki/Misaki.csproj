@@ -18,8 +18,8 @@
         <RepositoryUrl>https://github.com/Pixeval/Misaki.git</RepositoryUrl>
         <PackageProjectUrl>https://github.com/Pixeval/Misaki</PackageProjectUrl>
         <AssemblyVersion>2.0.0.0</AssemblyVersion>
-        <FileVersion>$(AssemblyVersion)</FileVersion>
-        <VersionPrefix>2.0.0</VersionPrefix>
+        <VersionPrefix>2.0.1</VersionPrefix>
+        <FileVersion>$(VersionPrefix).0</FileVersion>
     </PropertyGroup>
 
     <ItemGroup>
