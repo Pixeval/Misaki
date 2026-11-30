@@ -11,12 +11,12 @@ on:
     tags:
       - 'v*'
 
-permissions:
-  contents: read
-
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,9 +29,15 @@ jobs:
       - name: Build release package
         run: dotnet build Misaki/Misaki.csproj --configuration Release -p:ContinuousIntegrationBuild=true
 
+      - name: Log in to NuGet
+        id: login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: Poker
+
       - name: Publish tagged version
         env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
           RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           dotnet nuget push "Misaki/bin/Release/Misaki.${RELEASE_TAG#v}.nupkg" \
