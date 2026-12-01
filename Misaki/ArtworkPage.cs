@@ -9,12 +9,13 @@ namespace Misaki;
 /// The default source for viewing this page.
 /// </param>
 /// <param name="Original">
-/// The original source when the platform offers it separately from <paramref name="Display" />.
+/// The original source when available. Depending on its configuration, the provider may
+/// return <paramref name="Display" /> as a fallback.
 /// </param>
 public sealed record ArtworkPage(PageSource Display, PageSource? Original = null)
 {
     /// <summary>
-    /// Additional previews offered by the platform, excluding <see cref="Display" />.
+    /// The previews offered by the platform. This list may include <see cref="Display" />.
     /// </summary>
     public IReadOnlyList<PageSource> Previews { get; init; } = [];
 }

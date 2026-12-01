@@ -15,5 +15,6 @@ var download = page.Original ?? display;
 
 `FileSource` supplies one media file, including animated GIF and WebP. `ZipFrameSource`
 supplies an archive and frame delays. `FrameSequenceSource` supplies individual frame URLs and delays.
-Each page can also offer additional resolutions in `Previews`. Resolving a page retrieves metadata.
+For thumbnails stored in a sprite sheet, `SpriteRegionSource` supplies the sheet URL and a crop rectangle in pixels.
+Each page can also offer multiple sizes in `Previews`, including `Display`. Resolving a page retrieves metadata.
 The consumer fetches and decodes the selected source when displaying or downloading it.
